@@ -4,20 +4,21 @@
  */
 package org.bedrock.placing.bedrock_placing;
 
-import net.minecraft.network.packet.CustomPayload;
-import net.minecraft.util.Identifier;
-import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.RegistryByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
 
-public record Network() implements CustomPayload {
-    public static final Id<Network> ID =
-            new Id<>(Identifier.of("bedrock_placing", "disable"));
+public record Network() implements CustomPacketPayload {
+    public static final Identifier ID = Identifier.fromNamespaceAndPath("bedrock_placing", "disable");
 
-    public static final PacketCodec<RegistryByteBuf, Network> CODEC =
-            PacketCodec.unit(new Network());
+    public static final CustomPacketPayload.Type<Network> TYPE = new CustomPacketPayload.Type<>(ID);
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, Network> CODEC =
+            StreamCodec.unit(new Network());
 
     @Override
-    public Id<? extends CustomPayload> getId() {
-        return ID;
+    public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
+        return TYPE;
     }
 }

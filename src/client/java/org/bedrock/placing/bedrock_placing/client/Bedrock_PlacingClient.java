@@ -10,23 +10,20 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import org.bedrock.placing.bedrock_placing.Network;
 
 public class Bedrock_PlacingClient implements ClientModInitializer {
-
     public static boolean serverDisabled = false;
-
     @Override
     public void onInitializeClient() {
         BedrockPlacingConfig.load();
 
-        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
-                .registerGlobalReceiver(
-                        Network.ID,
-                        (payload, context) -> {
-                            context.client().execute(() -> serverDisabled = true);
-                        }
-                );
-
+        ClientPlayNetworking.registerGlobalReceiver(
+                Network.TYPE,
+                (payload, context) -> {
+                    context.client().execute(() -> serverDisabled = true);
+                }
+        );
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             serverDisabled = false;
         });
     }
+
 }

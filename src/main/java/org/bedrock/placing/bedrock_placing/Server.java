@@ -8,21 +8,21 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.server.dedicated.DedicatedServer;
 
 public class Server implements ModInitializer {
-
     @Override
     public void onInitialize() {
-        PayloadTypeRegistry.playS2C().register(
-                Network.ID,
-               Network.CODEC
+        PayloadTypeRegistry.clientboundPlay().register(
+                Network.TYPE,
+                Network.CODEC
         );
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            if (!server.isDedicated()) {
+           if (!(server instanceof DedicatedServer)) {
                 return;
-            }
-            ServerPlayNetworking.send(handler.player, new Network());
+           }
+            ServerPlayNetworking.send(handler.getPlayer(), new Network());
         });
     }
 }
