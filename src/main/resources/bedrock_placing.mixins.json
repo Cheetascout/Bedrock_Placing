@@ -3,15 +3,8 @@
   "minVersion": "0.8",
   "package": "org.bedrock.placing.bedrock_placing.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  },
-  "overwrites": {
-    "requireAnnotations": true
-  },
-  "client": [
-    "PlacingMixin"
-  ]
+  "mixins": [],
+  "client": [],
+  "injectors": { "defaultRequire": 1 },
+  "overwrites": { "requireAnnotations": true }
 }
